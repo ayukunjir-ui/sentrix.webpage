@@ -1,31 +1,106 @@
-const menuToggle = document.getElementById("menuToggle");
-const siteNav = document.getElementById("siteNav");
-menuToggle?.addEventListener("click", () => {
-  const open = siteNav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-});
-siteNav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  siteNav.classList.remove("open");
-  menuToggle?.setAttribute("aria-expanded", "false");
-}));
-const progress = document.getElementById("progress");
-function updateProgress() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const amount = max > 0 ? (window.scrollY / max) * 100 : 0;
-  if (progress) progress.style.width = `${amount}%`;
-}
-window.addEventListener("scroll", updateProgress, { passive: true });
-updateProgress();
-document.getElementById("year").textContent = new Date().getFullYear();
+/* ==============================
+   SENTRIX — JAVASCRIPT
+================================ */
 
-const appLink = document.getElementById("appLink");
-const appLinkNote = document.getElementById("appLinkNote");
-const appUrl = window.SENTRIX_APP_URL;
-if (appUrl && /^https:\/\/.+/i.test(appUrl) && !appUrl.includes("YOUR-RENDER-APP-URL")) {
-  appLink.href = appUrl;
-  appLinkNote.textContent = "Opens the Sentrix web application in a new tab.";
-} else {
-  appLink.href = "mailto:ayukun.jir@gmail.com?subject=Sentrix%20app%20link";
-  appLinkNote.textContent = "The live app link will be connected here when the Render URL is ready.";
-}
+document.addEventListener("DOMContentLoaded", () => {
+
+  // MOBILE NAVIGATION
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.addEventListener("click", event => {
+      if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+
+  // FAQ ACCORDION
+  const faqItems = document.querySelectorAll(".faq-item");
+
+  faqItems.forEach(item => {
+
+    const question = item.querySelector(".faq-question");
+
+    question.addEventListener("click", () => {
+
+      const isOpen = item.classList.contains("active");
+
+      faqItems.forEach(otherItem => {
+        otherItem.classList.remove("active");
+
+        otherItem
+          .querySelector(".faq-question")
+          .setAttribute("aria-expanded", "false");
+      });
+
+      if (!isOpen) {
+        item.classList.add("active");
+        question.setAttribute("aria-expanded", "true");
+      }
+
+    });
+
+  });
+
+
+  // CURRENT YEAR
+  const yearElement = document.getElementById("currentYear");
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+
+
+  // SENTRIX APP LINKS
+  const appUrl = window.SENTRIX_APP_URL;
+
+  const scannerButtons = [
+    document.getElementById("scannerButton"),
+    document.getElementById("finalScannerButton")
+  ];
+
+  const isConfigured =
+    typeof appUrl === "string" &&
+    /^https?:\/\//i.test(appUrl) &&
+    !appUrl.includes("YOUR-RENDER-APP-URL");
+
+  scannerButtons.forEach(button => {
+
+    if (!button) return;
+
+    if (isConfigured) {
+      button.href = appUrl;
+      button.target = "_blank";
+      button.rel = "noopener noreferrer";
+    } else {
+      button.href = "#";
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        alert("The Sentrix app URL has not been configured yet.");
+      });
+    }
+
+  });
+
+});
