@@ -1354,3 +1354,267 @@ a {
   }
 }
 
+/* =================================
+   SENTRIX — DARK CYAN THEME
+   Colour changes only
+================================= */
+
+:root {
+  --ink: #e8f4f7;
+  --muted: #a0b3bf;
+  --paper: #07131e;
+  --white: #102431;
+  --blue: #58dce5;
+  --cyan: #75eee5;
+  --line: #233b49;
+  --dark: #050d15;
+}
+
+/* Main background and text */
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Header and navigation */
+
+.site-header {
+  background: rgba(7, 19, 30, .94);
+  border-color: var(--line);
+}
+
+.site-nav {
+  color: #b6c9d3;
+}
+
+.nav-cta {
+  border-color: #365362;
+  color: var(--ink);
+}
+
+/* Hero section */
+
+.hero-lede,
+.hero-note {
+  color: var(--muted);
+}
+
+.hero-art:before {
+  background: radial-gradient(
+    circle,
+    #173c4b 0,
+    #102431 42%,
+    transparent 70%
+  );
+}
+
+.art-orbit {
+  border-color: #315466;
+}
+
+.orbit-two {
+  border-color: #294453;
+}
+
+.art-core {
+  background: #102431;
+  border-color: #365362;
+}
+
+.art-label,
+.art-coordinate {
+  color: #91aeba;
+}
+
+.art-cross:before,
+.art-cross:after {
+  background: var(--cyan);
+}
+
+.hero-bottom {
+  border-color: var(--line);
+  color: #8199a8;
+}
+
+/* Ticker */
+
+.ticker {
+  background: #102431;
+  border-color: var(--line);
+}
+
+.ticker-track {
+  color: #c1d5df;
+}
+
+/* General sections */
+
+.section,
+.process-heading,
+.intro-grid {
+  color: var(--ink);
+}
+
+.section-kicker,
+.eyebrow,
+.feature-tag,
+.footer-label {
+  color: #91aeba;
+}
+
+.intro-body p,
+.point-card p,
+.feature-card p,
+.timeline-step p,
+.principle-list p,
+.process-heading > p,
+.audience-heading > p,
+.faq-grid > div > p {
+  color: var(--muted);
+}
+
+/* Cards */
+
+.point-card,
+.personal-card {
+  background: #102431;
+  border-color: var(--line);
+}
+
+.point-number {
+  color: #8199a8;
+}
+
+/* Dark feature section */
+
+.dark-band {
+  background: #050d15;
+}
+
+.feature-card {
+  background: #102431;
+  border-color: #294453;
+}
+
+/* Process timeline */
+
+.timeline,
+.timeline-step,
+.principle-list article,
+.principle-list article:first-child {
+  border-color: var(--line);
+}
+
+.timeline-marker {
+  border-color: #365362;
+}
+
+/* Audience section */
+
+.audience-section {
+  background: #0c1c28;
+}
+
+.business-card {
+  background: #142d3b;
+}
+
+.audience-card p {
+  color: #a0b3bf;
+}
+
+.audience-card li {
+  border-color: #365362;
+  color: #d2e2e9;
+}
+
+/* Principles */
+
+.principle-list article > b {
+  color: #91aeba;
+}
+
+/* Privacy section */
+
+.privacy-band {
+  background: #050d15;
+}
+
+.privacy-mark {
+  border-color: #365362;
+}
+
+.privacy-mark:before,
+.privacy-mark:after {
+  border-color: #365362;
+}
+
+/* FAQ */
+
+.faq-list details,
+.faq-list details:first-child {
+  border-color: var(--line);
+}
+
+.faq-list summary {
+  color: var(--ink);
+}
+
+.faq-list details p {
+  color: var(--muted);
+}
+
+/* Buttons and links */
+
+.button-dark {
+  background: var(--blue);
+  color: #06131c;
+}
+
+.button-dark:hover {
+  background: var(--cyan);
+}
+
+.text-link:hover,
+.underlined-link:hover,
+.site-nav a:hover {
+  color: var(--cyan);
+}
+
+/* Product Hunt section */
+
+.product-hunt-section {
+  background: #07131e;
+  border-color: var(--line);
+}
+
+.product-hunt-inner p {
+  color: var(--muted);
+}
+
+.product-hunt-inner .section-kicker {
+  color: var(--cyan);
+}
+
+/* Footer */
+
+.site-footer {
+  background: #030a10;
+}
+
+.footer-links a {
+  color: #b6c9d3;
+}
+
+.footer-bottom {
+  border-color: #233b49;
+}
+
+/* Selection colour */
+
+::selection {
+  background: #58dce5;
+  color: #07131e;
+}
+
